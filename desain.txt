@@ -1,0 +1,147 @@
+✅ Frontend – Halaman calon siswa (pendaftaran, pengumuman)
+✅ Backend – Halaman admin (kelola pendaftaran, seleksi, jurnal ranking)
+
+Saya akan buat dalam 4 bagian:
+
+1. Struktur Database (Konseptual)
+
+Nama database: ppdbonline
+Tabel utama:
+
+tbl_siswa: id, no_pendaftaran, nama, NISN, jalur, nilai_raport, prestasi, kip (ya/tidak), status (diterima/ditolak/pending)
+
+tbl_admin: id, username, password
+
+tbl_pengumuman: id, no_pendaftaran, status
+
+2. Alur Sistem (Narasi)
+Frontend (Calon Siswa)
+
+Beranda
+
+Menampilkan informasi umum tentang PPDB, jadwal, jalur pendaftaran.
+
+Tombol: Daftar Sekarang, Cek Pengumuman.
+
+Form Pendaftaran Online
+
+Data pribadi (Nama, NISN, Alamat, Tanggal Lahir).
+
+Pilih jalur pendaftaran:
+
+Prestasi Akademik (unggah nilai rapor).
+
+Prestasi Non-Akademik (unggah sertifikat juara).
+
+Afirmasi (unggah KIP).
+
+Upload dokumen: Foto, Ijazah, Kartu KIP (jika ada).
+
+Tombol Kirim Pendaftaran, otomatis generate Nomor Pendaftaran.
+
+Halaman Pengumuman
+
+Input Nomor Pendaftaran.
+
+Tampilkan status: Diterima / Ditolak + jalur + catatan.
+
+Backend (Admin)
+
+Dashboard
+
+Ringkasan jumlah pendaftar, diterima, ditolak.
+
+Kelola Pendaftar
+
+Tabel daftar siswa:
+
+Kolom: No Pendaftaran, Nama, Jalur, Nilai Raport, Status.
+
+Aksi: Terima, Tolak, Edit, Hapus.
+
+Pengumuman
+
+Update status siswa agar tampil di halaman pengumuman.
+
+Jurnal Ranking
+
+Daftar peringkat berdasarkan nilai raport (khusus jalur prestasi akademik).
+
+Filter berdasarkan jalur pendaftaran.
+
+3. Desain Tampilan (Wireframe)
+Halaman Depan (Beranda)
+-------------------------------------------------------
+| SMP NEGERI 2 BANJARNEGARA - PPDB ONLINE 2025       |
+-------------------------------------------------------
+|   [ INFORMASI PPDB ]   |   [ JADWAL PPDB ]          |
+-------------------------------------------------------
+|   [ DAFTAR SEKARANG ]  |   [ CEK PENGUMUMAN ]       |
+-------------------------------------------------------
+
+Form Pendaftaran
+-------------------------------------------------------
+| FORM PENDAFTARAN PPDB ONLINE                        |
+-------------------------------------------------------
+| Nama Lengkap: [________________________]            |
+| NISN:         [________________________]            |
+| Tanggal Lahir:[________________________]            |
+| Alamat:       [________________________]            |
+-------------------------------------------------------
+| Pilih Jalur:  ( ) Prestasi Akademik                |
+|               ( ) Prestasi Non-Akademik            |
+|               ( ) Afirmasi (KIP)                   |
+-------------------------------------------------------
+| Upload Foto:  [Choose File]                         |
+| Upload Rapor: [Choose File]                         |
+| Upload KIP:   [Choose File] (jika jalur afirmasi)   |
+-------------------------------------------------------
+| [ SUBMIT ]                                          |
+-------------------------------------------------------
+
+Halaman Pengumuman
+-------------------------------------------------------
+| CEK PENGUMUMAN HASIL SELEKSI                       |
+-------------------------------------------------------
+| Nomor Pendaftaran: [________________________]       |
+| [ CEK HASIL ]                                       |
+-------------------------------------------------------
+| HASIL: DITERIMA / DITOLAK                           |
+| Jalur: Prestasi Akademik                            |
+-------------------------------------------------------
+
+Backend - Dashboard Admin
+-------------------------------------------------------
+| DASHBOARD ADMIN PPDB SMPN 2 BANJARNEGARA           |
+-------------------------------------------------------
+| Total Pendaftar: 120  | Diterima: 80 | Ditolak: 40  |
+-------------------------------------------------------
+| [ KELOLA PENDAFTAR ] | [ JURNAL RANKING ] | [LOGOUT]|
+-------------------------------------------------------
+
+Kelola Pendaftar
+-------------------------------------------------------
+| No | Nama        | Jalur       | Nilai | Status    |
+-------------------------------------------------------
+| 1  | Andi Setia  | Prestasi Ak | 88    | Pending   |
+|    [ TERIMA ] [ TOLAK ] [ EDIT ] [ HAPUS ]         |
+-------------------------------------------------------
+
+Jurnal Ranking
+-------------------------------------------------------
+| RANKING JALUR PRESTASI AKADEMIK                    |
+-------------------------------------------------------
+| No | Nama         | Nilai Rata-Rata Rapor          |
+-------------------------------------------------------
+| 1  | Budi Santoso | 95                             |
+| 2  | Siti Aisyah  | 94                             |
+-------------------------------------------------------
+
+4. Fitur Utama yang Wajib Ada
+
+✅ Validasi Form (nama, NISN, jalur)
+✅ Upload dokumen sesuai jalur
+✅ Nomor pendaftaran otomatis
+✅ Filter berdasarkan jalur pendaftaran (admin)
+✅ Jurnal peringkat otomatis berdasarkan nilai
+✅ Halaman pengumuman dengan input nomor pendaftaran
